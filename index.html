@@ -91,6 +91,15 @@ h4{font-size:18px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:20px;border-top:2px dashed var(--rule)}
 
 /* 메모지(도움말) */
+/* 첫 화면 접속 안내: 교사가 준 joo.is 단축 주소 QR(QR/접속QR.png → scripts/qr_svg.py 로 칸 그대로 옮긴 SVG, 여백 포함 49칸).
+   크기는 49칸의 정수배(휴대전화 98px = 2배, 640px 이상 196px = 4배 — 교실 화면에 띄워 멀리서 찍기) + crispEdges. 늘 흰 바탕. */
+.access{display:flex;align-items:center;gap:16px;max-width:620px;margin-top:22px;padding:12px;background-color:var(--card);background-image:var(--grain);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--card-sh)}
+.access .qr{flex:none;display:block;width:98px;height:98px;border:1px solid var(--rule);border-radius:4px}
+.access>div{min-width:0}
+.access b{display:block;font-family:var(--f-head);font-weight:400;font-size:19px;line-height:1.3}
+.access a{display:inline-block;margin-top:4px;font-size:18px;font-weight:700;color:var(--field);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
+.access a:hover{text-decoration:underline}
+.access span{display:block;margin-top:6px;font-size:15px;color:var(--sub);line-height:1.55}
 .box{position:relative;margin-top:34px;padding:22px 18px 16px;border-radius:3px;background:var(--paper2);box-shadow:0 1px 1px rgba(60,45,20,.1),0 12px 18px -12px rgba(60,45,20,.5)}
 .box::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:var(--tape);transform:rotate(-2.5deg);box-shadow:0 1px 2px rgba(60,45,20,.18)}
 .box.mind{background:var(--mind-soft)} .box.field{background:var(--field-soft)} .box.net{background:var(--net-soft)}
@@ -275,10 +284,15 @@ input[type="range"]{width:100%;min-height:36px;accent-color:var(--field)}
 footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
 
 /* 글꼴을 받지 못했을 때(돋움으로 대신): 제목·단추를 굵게 */
-.nofont h1,.nofont h2,.nofont h3,.nofont h4,.nofont .btn,.nofont .p-head .lesson,.nofont .cs-score,.nofont .score strong,.nofont .prin4>div>div>b,.nofont .chain b,.nofont .self legend,.nofont .top b{font-weight:800}
+.nofont h1,.nofont h2,.nofont h3,.nofont h4,.nofont .btn,.nofont .p-head .lesson,.nofont .cs-score,.nofont .score strong,.nofont .prin4>div>div>b,.nofont .chain b,.nofont .self legend,.nofont .top b,.nofont .access b{font-weight:800}
 
 @media (min-width:640px){
   .panel{padding:36px 40px 40px}
+  .access{gap:22px;padding:14px 22px 14px 14px}
+  .access .qr{width:196px;height:196px}
+  .access b{font-size:22px}
+  .access a{font-size:25px}
+  .access span{font-size:16px}
   .lessons{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
   .legend ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prin4{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -333,6 +347,10 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
     <div class="p-head"><span class="lesson">시작</span><span>2차시 학습 안내</span></div>
     <h1>논술 평가, 두 시간이면 준비돼요</h1>
     <p class="lead">1차시에는 <b>경쟁활동과 경기 전략, 포지션의 역할</b>을 정리하고 생각 쓰기를 연습해요. 2차시에는 배구와 티볼 기능 속 <b>과학 원리</b>로 경기 장면을 설명하는 연습을 해요. 활동마다 바로 확인하고, 마지막에는 <mark>직접 써 봐요.</mark></p>
+    <div class="access">
+      <svg class="qr" role="img" aria-label="이 학습자료로 들어오는 QR 코드" viewBox="0 0 49 49" shape-rendering="crispEdges"><rect width="49" height="49" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h3v1h-3zM23 4h1v1h-1zM33 4h2v1h-2zM36 4h1v1h-1zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h4v1h-4zM19 5h3v1h-3zM25 5h4v1h-4zM30 5h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM17 6h2v1h-2zM22 6h5v1h-5zM28 6h3v1h-3zM32 6h2v1h-2zM35 6h2v1h-2zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h5v1h-5zM27 8h2v1h-2zM31 8h1v1h-1zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM16 9h2v1h-2zM19 9h1v1h-1zM22 9h3v1h-3zM28 9h1v1h-1zM33 9h1v1h-1zM35 9h2v1h-2zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM21 11h1v1h-1zM26 11h3v1h-3zM32 11h2v1h-2zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM14 12h1v1h-1zM16 12h1v1h-1zM21 12h1v1h-1zM23 12h4v1h-4zM33 12h3v1h-3zM38 12h1v1h-1zM41 12h1v1h-1zM43 12h2v1h-2zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM20 13h4v1h-4zM25 13h4v1h-4zM32 13h1v1h-1zM34 13h5v1h-5zM40 13h1v1h-1zM42 13h2v1h-2zM5 14h2v1h-2zM10 14h1v1h-1zM12 14h3v1h-3zM16 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM32 14h3v1h-3zM38 14h1v1h-1zM42 14h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h2v1h-2zM17 15h2v1h-2zM20 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h3v1h-3zM32 15h1v1h-1zM34 15h1v1h-1zM36 15h4v1h-4zM43 15h2v1h-2zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h5v1h-5zM29 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM39 16h1v1h-1zM41 16h2v1h-2zM5 17h1v1h-1zM15 17h2v1h-2zM18 17h2v1h-2zM22 17h1v1h-1zM27 17h1v1h-1zM32 17h2v1h-2zM36 17h1v1h-1zM38 17h2v1h-2zM41 17h2v1h-2zM4 18h1v1h-1zM10 18h1v1h-1zM14 18h2v1h-2zM17 18h1v1h-1zM20 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM34 18h2v1h-2zM38 18h2v1h-2zM43 18h2v1h-2zM5 19h2v1h-2zM11 19h1v1h-1zM13 19h4v1h-4zM18 19h2v1h-2zM22 19h4v1h-4zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM36 19h1v1h-1zM38 19h4v1h-4zM4 20h1v1h-1zM6 20h5v1h-5zM12 20h3v1h-3zM19 20h2v1h-2zM23 20h3v1h-3zM27 20h1v1h-1zM31 20h4v1h-4zM36 20h1v1h-1zM40 20h1v1h-1zM42 20h2v1h-2zM8 21h1v1h-1zM12 21h2v1h-2zM18 21h2v1h-2zM21 21h2v1h-2zM26 21h1v1h-1zM28 21h1v1h-1zM31 21h2v1h-2zM37 21h1v1h-1zM39 21h1v1h-1zM41 21h1v1h-1zM4 22h4v1h-4zM9 22h6v1h-6zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h2v1h-2zM29 22h3v1h-3zM34 22h1v1h-1zM36 22h3v1h-3zM40 22h1v1h-1zM42 22h2v1h-2zM6 23h3v1h-3zM11 23h1v1h-1zM15 23h2v1h-2zM20 23h1v1h-1zM23 23h2v1h-2zM26 23h5v1h-5zM33 23h5v1h-5zM39 23h1v1h-1zM42 23h3v1h-3zM4 24h1v1h-1zM7 24h1v1h-1zM9 24h3v1h-3zM13 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM22 24h2v1h-2zM26 24h1v1h-1zM29 24h3v1h-3zM35 24h1v1h-1zM38 24h5v1h-5zM44 24h1v1h-1zM6 25h1v1h-1zM13 25h2v1h-2zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h2v1h-2zM26 25h1v1h-1zM29 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM38 25h1v1h-1zM40 25h1v1h-1zM43 25h2v1h-2zM6 26h2v1h-2zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h1v1h-1zM21 26h2v1h-2zM27 26h3v1h-3zM32 26h1v1h-1zM34 26h1v1h-1zM37 26h1v1h-1zM39 26h2v1h-2zM43 26h1v1h-1zM4 27h3v1h-3zM9 27h1v1h-1zM12 27h4v1h-4zM17 27h1v1h-1zM19 27h2v1h-2zM22 27h3v1h-3zM28 27h3v1h-3zM32 27h1v1h-1zM34 27h2v1h-2zM37 27h2v1h-2zM41 27h1v1h-1zM44 27h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM28 28h2v1h-2zM33 28h1v1h-1zM39 28h1v1h-1zM42 28h3v1h-3zM4 29h3v1h-3zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM19 29h1v1h-1zM21 29h1v1h-1zM23 29h2v1h-2zM26 29h8v1h-8zM35 29h2v1h-2zM39 29h1v1h-1zM41 29h2v1h-2zM4 30h1v1h-1zM6 30h2v1h-2zM9 30h2v1h-2zM12 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h3v1h-3zM28 30h2v1h-2zM32 30h1v1h-1zM34 30h5v1h-5zM41 30h1v1h-1zM43 30h2v1h-2zM6 31h4v1h-4zM11 31h2v1h-2zM15 31h2v1h-2zM22 31h1v1h-1zM24 31h3v1h-3zM30 31h1v1h-1zM32 31h1v1h-1zM34 31h3v1h-3zM41 31h1v1h-1zM4 32h1v1h-1zM7 32h1v1h-1zM10 32h3v1h-3zM14 32h4v1h-4zM19 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM29 32h4v1h-4zM35 32h1v1h-1zM39 32h3v1h-3zM43 32h1v1h-1zM6 33h2v1h-2zM14 33h2v1h-2zM19 33h2v1h-2zM23 33h1v1h-1zM28 33h3v1h-3zM32 33h1v1h-1zM37 33h1v1h-1zM41 33h1v1h-1zM44 33h1v1h-1zM4 34h1v1h-1zM8 34h1v1h-1zM10 34h2v1h-2zM15 34h6v1h-6zM22 34h1v1h-1zM24 34h5v1h-5zM31 34h4v1h-4zM37 34h2v1h-2zM40 34h2v1h-2zM6 35h3v1h-3zM11 35h2v1h-2zM14 35h2v1h-2zM17 35h2v1h-2zM20 35h2v1h-2zM24 35h1v1h-1zM26 35h1v1h-1zM28 35h1v1h-1zM33 35h2v1h-2zM36 35h1v1h-1zM38 35h2v1h-2zM42 35h2v1h-2zM5 36h3v1h-3zM10 36h3v1h-3zM16 36h1v1h-1zM18 36h4v1h-4zM23 36h1v1h-1zM25 36h3v1h-3zM33 36h1v1h-1zM36 36h5v1h-5zM42 36h3v1h-3zM12 37h1v1h-1zM15 37h2v1h-2zM19 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM26 37h3v1h-3zM30 37h1v1h-1zM33 37h2v1h-2zM36 37h1v1h-1zM40 37h2v1h-2zM43 37h1v1h-1zM4 38h7v1h-7zM12 38h1v1h-1zM17 38h2v1h-2zM20 38h2v1h-2zM24 38h4v1h-4zM30 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h4v1h-4zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h1v1h-1zM14 39h5v1h-5zM20 39h1v1h-1zM22 39h2v1h-2zM25 39h2v1h-2zM29 39h2v1h-2zM33 39h1v1h-1zM36 39h1v1h-1zM40 39h2v1h-2zM43 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM13 40h2v1h-2zM22 40h5v1h-5zM28 40h1v1h-1zM31 40h2v1h-2zM36 40h7v1h-7zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h2v1h-2zM17 41h1v1h-1zM19 41h1v1h-1zM22 41h4v1h-4zM31 41h1v1h-1zM40 41h4v1h-4zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM14 42h1v1h-1zM17 42h3v1h-3zM21 42h3v1h-3zM26 42h1v1h-1zM28 42h3v1h-3zM33 42h3v1h-3zM39 42h1v1h-1zM43 42h2v1h-2zM4 43h1v1h-1zM10 43h1v1h-1zM13 43h1v1h-1zM15 43h2v1h-2zM19 43h1v1h-1zM21 43h2v1h-2zM25 43h2v1h-2zM28 43h1v1h-1zM30 43h3v1h-3zM35 43h3v1h-3zM40 43h2v1h-2zM43 43h1v1h-1zM4 44h7v1h-7zM12 44h1v1h-1zM15 44h3v1h-3zM19 44h3v1h-3zM23 44h3v1h-3zM36 44h2v1h-2zM42 44h2v1h-2z"/></svg>
+      <div><b>휴대전화로 바로 들어오기</b><a href="https://joo.is/화접1학년논술대비" target="_blank" rel="noopener">joo.is/<wbr>화접1학년논술대비</a><span>카메라로 QR 코드를 비추거나 위 주소를 입력하세요.</span></div>
+    </div>
     <div class="lessons">
       <div class="l1">
         <div class="lh"><h3>1차시 · 경쟁활동과 나의 역할</h3>
@@ -691,7 +709,7 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
     </div>
   </section>
 
-  <footer><span>1학년 체육 · 2학기 경쟁활동 경기전략 논술 대비 학습자료 (2차시)</span><span>v0.2.0</span></footer>
+  <footer><span>1학년 체육 · 2학기 경쟁활동 경기전략 논술 대비 학습자료 (2차시)</span><span>v0.3.0</span></footer>
 </div>
 </div>
 
