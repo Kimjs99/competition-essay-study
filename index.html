@@ -128,6 +128,14 @@ h4{font-size:18px}
 .lessons li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px dashed var(--rule-strong);margin:0;font-size:16.5px}
 .lessons li .k{font-family:var(--f-head);color:var(--sub);font-variant-numeric:tabular-nums}
 .lessons li .m{color:var(--sub);font-size:15.5px;font-variant-numeric:tabular-nums}
+.exam-list{list-style:none;padding:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.exam-list li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px 10px;padding:11px 2px;margin:0;border-bottom:1px dashed var(--rule-strong)}
+.exam-list .k{grid-row:span 2;align-self:start;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--on-color);font-family:var(--f-head);font-size:16px}
+.exam-list .k.n{background:var(--net)} .exam-list .k.f{background:var(--field)} .exam-list .k.m{background:var(--mind)}
+.exam-list .t{font-family:var(--f-head);font-size:19px;line-height:1.35}
+.exam-list .e{font-size:15.5px;color:var(--sub)}
+.exam-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
+.exam-go span{min-width:0;font-size:15.5px;color:var(--sub);overflow-wrap:anywhere}
 .legend{margin-top:30px;padding:14px 18px 16px;border:2px dashed var(--rule-strong);border-radius:12px}
 .legend .lg-t{font-family:var(--f-hand);font-size:24px;line-height:1.25}
 .legend ul{list-style:none;padding:0;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px 22px}
@@ -284,7 +292,7 @@ input[type="range"]{width:100%;min-height:36px;accent-color:var(--field)}
 footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
 
 /* 글꼴을 받지 못했을 때(돋움으로 대신): 제목·단추를 굵게 */
-.nofont h1,.nofont h2,.nofont h3,.nofont h4,.nofont .btn,.nofont .p-head .lesson,.nofont .cs-score,.nofont .score strong,.nofont .prin4>div>div>b,.nofont .chain b,.nofont .self legend,.nofont .top b,.nofont .access b{font-weight:800}
+.nofont h1,.nofont h2,.nofont h3,.nofont h4,.nofont .btn,.nofont .p-head .lesson,.nofont .cs-score,.nofont .score strong,.nofont .prin4>div>div>b,.nofont .chain b,.nofont .self legend,.nofont .top b,.nofont .access b,.nofont .exam-list .t{font-weight:800}
 
 @media (min-width:640px){
   .panel{padding:36px 40px 40px}
@@ -387,6 +395,7 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
       <ul>
         <li>이 페이지는 <mark>아무것도 저장하지 않아요.</mark> 쓴 글은 <b>활동지나 공책에 옮겨 적으세요.</b> 새로 고침하면 지워져요.</li>
         <li>연습 장면은 <b>실제 평가 문항과 다른 장면</b>이에요. 원리를 새 장면에 적용하는 연습을 하는 거예요.</li>
+        <li>맨 마지막 단계 「평가 문항 미리 보기」에서 <b>실제 평가 문항</b>을 볼 수 있어요.</li>
         <li>평가는 <b>이해력, 예시의 타당성, 주장의 논리성, 독창성</b> 네 가지로 채점해요. 각 단계 위에 어떤 평가 요소를 연습하는지 적혀 있어요.</li>
       </ul>
     </div>
@@ -678,9 +687,9 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
     <form class="self" id="self">
       <fieldset><legend>① 이해력<small>경쟁활동의 뜻, 경기 방법과 전략의 차이, 포지션 역할 가운데 <b>둘 이상</b>을 바르게 썼으면 만족이에요.</small></legend>
         <div class="seg"><label><input type="radio" name="e1" value="y"><span>만족</span></label><label><input type="radio" name="e1" value="n"><span>미흡</span></label></div></fieldset>
-      <fieldset><legend>② 예시의 타당성<small>네 장면 가운데 원인을 알맞은 과학 원리로 설명한 장면이 <b>3~4개</b>면 만족, <b>2개</b>면 부분적으로 미흡, <b>0~1개</b>면 전체적으로 미흡이에요.</small></legend>
+      <fieldset><legend>② 예시의 타당성<small>문항 2·3의 두 장면 가운데 원인을 알맞은 과학 원리로 설명한 장면이 <b>2개</b>면 만족, <b>1개</b>면 부분적으로 미흡, <b>0개</b>면 전체적으로 미흡이에요.</small></legend>
         <div class="seg"><label><input type="radio" name="e2" value="y"><span>만족</span></label><label><input type="radio" name="e2" value="p"><span>부분적으로 미흡</span></label><label><input type="radio" name="e2" value="n"><span>전체적으로 미흡</span></label></div></fieldset>
-      <fieldset><legend>③ 주장의 논리성<small>네 장면 가운데 <b>3개 이상</b>에서 원인 → 원리 → 방법이 이어지고, 생각 문항의 <b>주장에 이유</b>가 있으면 만족이에요.</small></legend>
+      <fieldset><legend>③ 주장의 논리성<small>두 장면 <b>모두</b>에서 원인 → 원리 → 방법이 이어지고, 생각 문항의 <b>주장에 이유</b>가 있으면 만족이에요.</small></legend>
         <div class="seg"><label><input type="radio" name="e3" value="y"><span>만족</span></label><label><input type="radio" name="e3" value="n"><span>미흡</span></label></div></fieldset>
       <fieldset><legend>④ 독창성<small>두 생각 문항(문항 1의 (2), 문항 4의 (2)) <b>모두</b> 나의 경험과 생각이 구체적이면 만족, <b>한 곳만</b>이면 부분적으로 미흡이에요.</small></legend>
         <div class="seg"><label><input type="radio" name="e4" value="y"><span>만족</span></label><label><input type="radio" name="e4" value="p"><span>부분적으로 미흡</span></label><label><input type="radio" name="e4" value="n"><span>전체적으로 미흡</span></label></div></fieldset>
@@ -710,7 +719,29 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
     </div>
   </section>
 
-  <footer><span>1학년 체육 · 2학기 경쟁활동 경기전략 논술 대비 학습자료 (2차시)</span><span>v0.3.1</span></footer>
+  <!-- 평가 문항 미리 보기: 공개 평가 문항 페이지(scripts/build_web.py 가 평가지/build.py 문항 은행으로 만듦)로 잇는다 -->
+  <section class="panel" id="exam" data-label="평가 문항 미리 보기" data-short="평가 문항" data-lesson="3">
+    <div class="p-head"><span class="lesson">평가 문항</span><span class="for">1·2차시를 마친 뒤</span></div>
+    <h2>논술 평가 문항 미리 보기</h2>
+    <p class="lead">실제 평가지에 나오는 문항을 미리 읽어 보세요. <b>문항 1</b>은 모든 반이 같고, <b>문항 2·3·4</b>는 반마다 장면 세 개 가운데 하나씩 나와요. <mark>어느 장면이 나와도 쓸 수 있게 모두 읽어 두세요.</mark></p>
+    <ol class="exam-list">
+      <li><span class="k m">1</span><span class="t">경쟁활동이란 무엇일까?</span><span class="e">모든 반 같음 · 경쟁활동의 뜻과 전략, A학생의 말에 대한 나의 생각</span></li>
+      <li><span class="k n">2</span><span class="t">배구 장면 읽기</span><span class="e">반마다 장면 셋 중 하나 · 원인 → 원리 → 고치는 방법</span></li>
+      <li><span class="k f">3</span><span class="t">티볼 장면 읽기</span><span class="e">반마다 장면 셋 중 하나 · 원인 → 원리 → 고치는 방법</span></li>
+      <li><span class="k">4</span><span class="t">나의 자리, 나의 책임</span><span class="e">역할 장면 셋 중 하나 + 내 포지션의 경험과 다짐</span></li>
+    </ol>
+    <p class="note">영역 만점 25점 · 시간 40분 · 종이 평가지 A4 2쪽(1장 앞뒤)</p>
+    <div class="exam-go"><a class="btn" href="https://kimjs99.github.io/competition-essay-study/questions/" target="_blank" rel="noopener">평가 문항 열기 ↗</a><span>kimjs99.github.io/<wbr>competition-essay-study/<wbr>questions/</span></div>
+    <div class="box field"><b class="t">문항을 읽으며 준비하기</b>
+      <ol>
+        <li>장면마다 <mark>원인 → 원리 → 고치는 방법</mark>을 공책에 미리 써 보세요. 2-4·2-6에서 연습한 순서 그대로예요.</li>
+        <li>문항 1의 (2)와 문항 4의 (2)는 <b>수업 경기에서 내가 겪은 일</b>을 떠올려 두세요.</li>
+        <li>평가 날에는 종이 평가지에 답을 써요. 이 페이지도, 평가 문항 페이지도 <b>아무것도 저장하지 않아요.</b></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer><span>1학년 체육 · 2학기 경쟁활동 경기전략 논술 대비 학습자료 (2차시)</span><span>v0.4.0</span></footer>
 </div>
 </div>
 
@@ -731,12 +762,12 @@ footer{margin-top:6px;padding:14px 2px 0;font-size:14.5px;color:var(--sub);displ
   /* ---------- 단계 이동 ---------- */
   var panels = [].slice.call(document.querySelectorAll('.panel'));
   var nav = $('nav'), links = {};
-  var groups = { '0': '시작', '1': '1차시 · 경쟁활동과 나의 역할', '2': '2차시 · 과학 원리로 장면 설명' };
+  var groups = { '0': '시작', '1': '1차시 · 경쟁활동과 나의 역할', '2': '2차시 · 과학 원리로 장면 설명', '3': '평가 문항' };
   var lastGroup = null;
   panels.forEach(function (p, i) {
     var g = p.getAttribute('data-lesson') || '0';
     if (g !== lastGroup) { nav.appendChild(el('span', 'grp', groups[g])); lastGroup = g; }
-    var num = g === '0' ? '' : p.id.replace('s', '');
+    var num = (g === '1' || g === '2') ? p.id.replace('s', '') : '';
     var a = el('a', '', (num ? '<span class="k">' + num + '</span>' : '') + '<span class="lbl-s">' + esc(p.getAttribute('data-short')) + '</span>');
     a.href = '#' + p.id;
     a.title = p.getAttribute('data-label');
